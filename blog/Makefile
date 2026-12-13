@@ -8,6 +8,7 @@ ARTICLES = \
 	energy-management \
 	solar-install \
 	reading-and-writing \
+	emfcamp-2026 \
 	biggleston-lamp-posts \
 	recipes \
 	gardening \

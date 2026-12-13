@@ -261,7 +261,7 @@ footer img {
 .growing-calendar { padding-bottom: 0.5em; padding-top: 0.5em; }
 .growing-calendar table { margin: 0 auto; border-collapse: collapse; }
 .growing-calendar tr { border: solid 1px black; }
-.growing-calendar tr td { width: 2em; height: 1em; border: solid 1px black; text-align: center; color: #black; }
+.growing-calendar tr td { width: 2em; height: 1em; border: solid 1px black; text-align: center; color: black; }
 .growing-calendar tr.legend td { height: 1em; width: 6em; border: solid 1px black; text-align: center; color: black; }
 
 .sew-indoors { background-color: lightgreen; }

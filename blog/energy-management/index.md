@@ -9,16 +9,17 @@ toc: false
 
 The UK power grid is more or less at its absolute limit in terms of generation and transmission capacity.
 We also have extremely high variance in the value of energy depending on the weather.
-On windy/sunny days there's significant surplus of cheap energy.
-On still and overcast days we have to burn gas to make up much of our energy needs, and thanks to our marginal pricing that means every MW of generation is bought at a premium.
+On windy/sunny days there's significant surplus of cheap energy, prices are sometimes even negative thanks to weird payment conditions for wind farms which curtail their generation when the grid is over-supplied.
+Conversely, on still and overcast days we have to burn gas to make up much of our energy needs; thanks to our marginal pricing that means every MW of generation provided by gas is bought at a premium.
 
-The grid operator and energy companies basically trade energy futures, and its in their interests (and the interests of their customers) to try and shape demand so that more of the energy that's used is from the cheap times when there is a surplus and not in the expensive times when we're at transmission or generation limits.
-To that end there's a bunch of quite complicated games that one can play.
+The grid operator and energy supply companies[^1] basically trade energy futures, and its in their interests (and the interests of their customers) to try and shape demand so that more of the energy that's used is from the cheap times when there is a surplus and not in the expensive times when we're at transmission or generation limits.
+To that end, there's a bunch of quite complicated games that one can play.
 
+[^1]: Energy supply companies are the companies which bill for energy use, like Octopus, E.on, British Gas. Energy generators are a different (overlapping) set of companies, like Centrica (British Gas), EDF, Vattenfall, etc.
 
 # Octopus saving sessions, happy hours, and a 60A fuse
 Octopus do saving sessions where they credit you for using less energy, and that's calculated as net energy use so exports are basically paid at a higher rate (the export rate plus the load shifting credits).
-Credit varies, but it's between 72 and 144 "octopoints" per kWh, which works out at 9p to 18p per kWh on top of the export rate.
+Credit varies, but it's generally between 72 and 144 "octopoints" per kWh, which works out at 9p to 18p per kWh on top of the export rate.
 Unsurprisingly this coincides with high export payments as well, so we can get up to 50p/kWh exported.
 That's great!
 They call these hours of load shifting saving sessions.
@@ -60,3 +61,4 @@ Equally, I would like the payback time for the system to be minimised, and I do 
 To that end, PredBat supports carbon intensity, and you can model a cost per kg of CO2.
 We have configured it at £0.75/kgCO2 -- which is enough to stop the battery doing arbitrage for £0.02 after burning 300 Wh in conversion losses, but low enough that we can still help balance the grid and reduce our payback time.
 
+[axle]: https://vpp.axle.energy/?ref=WINDY-CLOVER-616

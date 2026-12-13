@@ -22,14 +22,15 @@
             <li><a href="/photography/">Photography</a></li>
         </ul>
     </nav>
-<h1 id="a-month-in"><span class="headline-word">A</span> <span class="headline-word">month</span> <span class="headline-word">in…</span></h1>
-<p>It’s been an unseasonably mild October/November so far this year, we’ve had the solar setup for a little over month and been able to export for about 3 weeks.
-In that time we’ve had 5 Axle “grid events”, which have netted us about £30 in credit plus a £25 sign-up bonus ([referral link][axle] if anyone is interested).
-We are still on the 60 A fuse at the time of writing, UKPN are here today and tomorrow to do the upgrade.
-Being on just 60 A hasn’t been a problem, although I have been cognisant of it…</p>
-<h2 id="octopus-saving-sessions-happy-hours-and-a-60a-fuse"><span class="headline-word">Octopus</span> <span class="headline-word">saving</span> <span class="headline-word">sessions,</span> <span class="headline-word">happy</span> <span class="headline-word">hours,</span> <span class="headline-word">and</span> <span class="headline-word">a</span> <span class="headline-word">60A</span> <span class="headline-word">fuse</span></h2>
+<p>The UK power grid is more or less at its absolute limit in terms of generation and transmission capacity.
+We also have extremely high variance in the value of energy depending on the weather.
+On windy/sunny days there’s significant surplus of cheap energy, prices are sometimes even negative thanks to weird payment conditions for wind farms which curtail their generation when the grid is over-supplied.
+Conversely, on still and overcast days we have to burn gas to make up much of our energy needs; thanks to our marginal pricing that means every MW of generation provided by gas is bought at a premium.</p>
+<p>The grid operator and energy supply companies<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> basically trade energy futures, and its in their interests (and the interests of their customers) to try and shape demand so that more of the energy that’s used is from the cheap times when there is a surplus and not in the expensive times when we’re at transmission or generation limits.
+To that end, there’s a bunch of quite complicated games that one can play.</p>
+<h1 id="octopus-saving-sessions-happy-hours-and-a-60a-fuse"><span class="headline-word">Octopus</span> <span class="headline-word">saving</span> <span class="headline-word">sessions,</span> <span class="headline-word">happy</span> <span class="headline-word">hours,</span> <span class="headline-word">and</span> <span class="headline-word">a</span> <span class="headline-word">60A</span> <span class="headline-word">fuse</span></h1>
 <p>Octopus do saving sessions where they credit you for using less energy, and that’s calculated as net energy use so exports are basically paid at a higher rate (the export rate plus the load shifting credits).
-Credit varies, but it’s between 72 and 144 “octopoints” per kWh, which works out at 9p to 18p per kWh on top of the export rate.
+Credit varies, but it’s generally between 72 and 144 “octopoints” per kWh, which works out at 9p to 18p per kWh on top of the export rate.
 Unsurprisingly this coincides with high export payments as well, so we can get up to 50p/kWh exported.
 That’s great!
 They call these hours of load shifting saving sessions.
@@ -44,7 +45,29 @@ I definitely shouldn’t boil the kettle and/or start baking at the same time!</
 <p>That will all be better with a 100A fuse, so hopefully by Christmas we can really juice the grid in those happy hours.
 Although Octopus have a fair use limit of 15 kWh per happy hour, so we’ll stay within that.
 15 kWh at our night rate of 14p/kWh is still £2.10, so happy days for us regardless!</p>
-<h2 id="arbitrage"><span class="headline-word">Arbitrage</span></h2>
+<h1 id="axle"><span class="headline-word">Axle</span></h1>
+<p>It’s been an unseasonably mild October/November so far this year, we’ve had the solar setup for a little over month and been able to export for about 3 weeks.
+In that time we’ve had 5 Axle “grid events”, which have netted us about £30 in credit plus a £25 sign-up bonus (<a href="https://vpp.axle.energy/?ref=WINDY-CLOVER-616">referral link</a> if anyone is interested).
+We are still on the 60 A fuse at the time of writing, UKPN are here today and tomorrow to do the upgrade.
+Being on just 60 A hasn’t been a problem, although I have been cognisant of it…</p>
+<h1 id="arbitrage"><span class="headline-word">Arbitrage</span></h1>
+<p>Our energy tariff is fixed import and variable export.
+Thanks to there being periods of very high export value (via saving sessions or Axle export events), and very low import costs (via happy hours) we can play games where we buy energy with the sole purpose of selling it again.
+This is in some sense a service: we flatten grid peaks, but it’s not that obvious that it’s actually good for the grid.
+In any case, just by the nature of PredBat’s goal being the lowest cost energy, the default PredBat settings quite aggressively do arbitrage: buying energy only to sell it later, at a profit.</p>
+<p>This can even happen overnight without any special conditions lining up.
+Often for the whole night the export rate for our variable export tariff is higher than our fixed overnight import rate, so PredBat will dutifully charge/discharge the battery, eking out a few pennies of profit from each cycle several times a night.
+This does put extra cycles on the battery, which is not free unless you consider the manufacturer warrantee of the battery to be good for the lifetime they offer it (which for us would require us to believe that SigEnergy will survive for years to come).
+I don’t necessarily believe that, nor do I think that wasting energy in conversion losses for a few pennies of profit is a very good thing.
+Equally, I would like the payback time for the system to be minimised, and I do see that there’s some value in arbitrage for grid stability.</p>
+<p>To that end, PredBat supports carbon intensity, and you can model a cost per kg of CO2.
+We have configured it at £0.75/kgCO2 – which is enough to stop the battery doing arbitrage for £0.02 after burning 300 Wh in conversion losses, but low enough that we can still help balance the grid and reduce our payback time.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Energy supply companies are the companies which bill for energy use, like Octopus, E.on, British Gas. Energy generators are a different (overlapping) set of companies, like Centrica (British Gas), EDF, Vattenfall, etc.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
   <footer>
     &copy; 2026, Simon Cooksey. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><img src="/blog/icons/cc.svg" ><img src="/blog/icons/by.svg" ><img src="/blog/icons/nc.svg" ><img src="/blog/icons/sa.svg" >
   </footer>
